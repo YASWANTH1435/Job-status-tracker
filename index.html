@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="ri-briefcase-4-fill"></i>
+                <h1>Job Tracker</h1>
+            </div>
+            <div class="search-bar">
+                <i class="ri-search-line"></i>
+                <input type="text" id="searchInput" placeholder="Search saved jobs...">
+            </div>
+            <button id="addJobBtn" class="primary-btn"><i class="ri-add-line"></i> Add Job</button>
+        </header>
+
+        <main>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="ri-history-line"></i></div>
+                    <div class="stat-info">
+                        <h3>Total Applied</h3>
+                        <p id="totalApplied">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon interviewing"><i class="ri-mic-line"></i></div>
+                    <div class="stat-info">
+                        <h3>Interviewing</h3>
+                        <p id="totalInterviewing">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon offered"><i class="ri-award-line"></i></div>
+                    <div class="stat-info">
+                        <h3>Offers</h3>
+                        <p id="totalOffers">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <section class="jobs-section">
+                <div class="section-header">
+                    <h2>Recent Applications</h2>
+                    <div class="filter-group">
+                        <select id="statusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="applied">Applied</option>
+                            <option value="interviewing">Interviewing</option>
+                            <option value="offered">Offered</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="jobs-grid" id="jobsContainer">
+                    <!-- Job cards will be inserted here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Job Modal -->
+    <div class="modal-overlay" id="jobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Application</h2>
+                <button class="close-btn" id="closeModalBtn"><i class="ri-close-line"></i></button>
+            </div>
+            <form id="jobForm">
+                <div class="form-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" required placeholder="e.g. Google">
+                </div>
+                <div class="form-group">
+                    <label for="jobRole">Job Role</label>
+                    <input type="text" id="jobRole" required placeholder="e.g. Frontend Engineer">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dateApplied">Date Applied</label>
+                        <input type="date" id="dateApplied" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" required>
+                            <option value="applied">Applied</option>
+                            <option value="interviewing">Interviewing</option>
+                            <option value="offered">Offered</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Any important details..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="secondary-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
